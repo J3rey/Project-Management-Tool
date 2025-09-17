@@ -1,0 +1,1 @@
+This folder contains business logic and handles CRUD operations for each model.

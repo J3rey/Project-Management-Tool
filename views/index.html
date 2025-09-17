@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background-color: #f0f0f0;
+            padding: 20px;
+            text-align: center;
+        }
+
+        header h1 {
+            margin: 0;
+        }
+
+        main {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+        }
+
+        h2 {
+            margin-top: 0;
+        }
+
+        #task-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        #task-list li {
+            background-color: #f7f7f7;
+            padding: 20px;
+            margin-bottom: 10px;
+            border: 1px solid #ccc;
+            box-shadow: 0px 0px 10px rgba(0,0,0,0.1);
+        }
+
+        #task-list li h3 {
+            margin-top: 0;
+        }
+
+        #task-list li p {
+            margin-bottom: 10px;
+        }
+
+        #task-list li form {
+            margin-top: 10px;
+        }
+
+        #task-list li button[type="submit"] {
+            background-color: #ff0000;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        #task-list li button[type="submit"]:hover {
+            background-color: #cc0000;
+        }
+
+        a {
+            text-decoration: none;
+            color: #337ab7;
+        }
+
+        a:hover {
+            color: #23527c;
+        }
+    </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Management</title>
+</head>
+<body>
+    <header>
+        <h1>Task Management</h1>
+    </header>
+    <main>
+        <h2>Task List</h2>
+        <ul id="task-list">
+            <% tasks.forEach(task => { %>
+                <li>
+                    <h3><%= task.name %></h3>
+                    <p>Description: <%= task.description %></p>
+                    <p>Story Points: <%= task.storyPoints %></p>
+                    <p>Priority: <%= task.priority %></p>
+                    <p>Tags: <%= task.tags.join(', ') %></p>
+                    
+                    <!-- Delete Task Form -->
+                    <form action="/delete-task" method="POST">
+                        <input type="hidden" name="taskId" value="<%= task._id %>">
+                        <button type="submit">Delete Task</button>
+                    </form>
+                </li>
+            <% }) %>
+        </ul>
+
+        <!-- Link to add a new task -->
+        <a href="/add-task">Add a New Task</a>
+    </main>
+</body>
+</html>
+
+<head></head>
+
+</head>

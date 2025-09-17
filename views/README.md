@@ -1,0 +1,1 @@
+This folder contains the HTML files that will be rendered or served.

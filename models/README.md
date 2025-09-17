@@ -1,0 +1,1 @@
+This folder contains all Mongoose models (or objects if you're familiar with Java) for this app.

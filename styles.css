@@ -1,0 +1,466 @@
+/* General body styles */
+:root {
+    --base-font-size: 16px;
+    --timestamp-font-size: 13px;
+}
+
+body {
+    font-family: Helvetica, sans-serif;
+    line-height: 1.6;
+    margin: 0;
+    padding: 0;
+    background-color: #f4f4f4;
+    font-size: var(--base-font-size);
+}
+
+/* Header styles */
+header {
+    background-color: #333;
+    color: #fff;
+    text-align: center;
+    padding: 1rem;
+}
+
+/* Main container styles */
+main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 2rem;
+}
+
+/* Textarea styles (for task description)*/
+pre {
+    white-space: pre-wrap;
+    word-wrap: break-word; 
+    max-height: 220px; 
+    overflow-y: auto; 
+    font-family: Helvetica, sans-serif;
+}
+
+/* Main view styles */
+#main-view {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    max-width: 1200px;
+}
+
+/* Task and sprint management section styles */
+#task-management, #sprint-management {
+    width: 48%;
+    background-color: #fff;
+    padding: 1rem;
+    border-radius: 5px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Form styles */
+form {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 1rem;
+}
+
+input[type="text"], input[type="date"], textarea {
+    margin-bottom: 0.5rem;
+    padding: 0.5rem;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+
+textarea {
+    height: 100px;
+    resize: vertical;
+}
+
+input[type="checkbox"] + label {
+    padding: 1px 1px;
+    border-radius: 3px;
+    display: inline-block;
+}
+
+/* Checkbox label colors for different tags */
+#front-end + label {
+    background-color: #ffcccc; 
+}
+
+#back-end + label {
+    background-color: #cceeff;
+}
+
+#api + label {
+    background-color: #ffe699;
+}
+
+#databases + label {
+    background-color: #ccffcc; 
+}
+
+#framework + label {
+    background-color: #e6ccff;
+}
+
+#testing + label {
+    background-color: #ff9999;
+}
+
+#ui + label {
+    background-color: #ffcc99; 
+}
+
+#ux + label {
+    background-color: #99ccff;
+}
+
+button {
+    padding: 0.5rem 1rem;
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+button:hover {
+    background-color: #45a049;
+}
+
+/* Task list styles */
+#task-list, #inactive-sprints-list, #active-sprints-list {
+    list-style-type: none;
+    padding: 0;
+}
+
+.task-item {
+    background-color: #ededed;
+    margin-bottom: 0.5rem;
+    padding: 0.5rem;
+    border-radius: 4px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    cursor: pointer;
+}
+
+.task-item .description-text {
+    font-size: 1rem;
+}
+
+.task-item .timestamp-text {
+    font-size: var(--timestamp-font-size);
+    color: #4d4d4d;
+}
+
+.sprint-item {
+    background-color: #ededed;
+    margin-bottom: 0.5rem;
+    padding: 0.5rem;
+    border-radius: 4px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+/* Sprint view styles */
+#sprint-view {
+    display: none;
+    width: 100%;
+    max-width: 1200px;
+    background-color: #fff;
+    padding: 1rem;
+    border-radius: 5px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    margin-top: 2rem;
+}
+
+.task-columns {
+    display: flex;
+    justify-content: space-between;
+}
+
+.task-column {
+    flex: 1;
+    margin: 0 1rem;
+    padding: 1rem;
+    background-color: #f9f9f9;
+    border-radius: 5px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.task-column h3 {
+    margin-top: 0;
+    color: #333;
+}
+
+.task-column ul {
+    list-style-type: none;
+    padding: 0;
+}
+
+.task-column li {
+    background-color: #fff;
+    margin-bottom: 0.5rem;
+    padding: 0.5rem;
+    border-radius: 4px;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+/* Button styles */
+.back-button {
+    background-color: #4CAF50;
+    border: none;
+    color: white;
+    padding: 10px 20px;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+    font-size: 16px;
+    margin: 4px 2px;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+.back-button:hover {
+    background-color: #45a049;
+}
+
+/* Task item button styles */
+.task-item button, .sprint-item button {
+    margin-right: 0.5rem;
+    padding: 0.25rem 0.5rem;
+    background-color: #f44336;
+    color: white;
+    border: none;
+    cursor: pointer;
+    border-radius: 3px;
+}
+
+.task-item button:hover, .sprint-item button:hover {
+    background-color: #d32f2f;
+}
+
+/* Responsive design for smaller screens */
+@media (max-width: 768px) {
+    #main-view {
+        flex-direction: column;
+    }
+
+    #task-management, #sprint-management {
+        width: 100%;
+        margin-bottom: 1rem;
+    }
+
+    .task-columns {
+        flex-direction: column;
+    }
+
+    .task-column {
+        margin: 0 0 1rem 0;
+    }
+}
+
+#sprint-creation-view {
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 2rem;
+    background-color: #fff;
+    border-radius: 5px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+  
+#sprint-creation-view h2 {
+    margin-top: 0;
+    color: #333;
+}
+  
+#sprint-creation-view form {
+    display: flex;
+    flex-direction: column;
+}
+  
+#sprint-creation-view input {
+    margin-bottom: 1rem;
+    padding: 0.5rem;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+  
+#sprint-creation-view button {
+    padding: 0.5rem 1rem;
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+  
+#sprint-creation-view button:hover {
+    background-color: #45a049;
+}
+  
+#back-to-main {
+    margin-top: 1rem;
+    background-color: #f44336;
+}
+  
+#back-to-main:hover {
+    background-color: #d32f2f;
+}
+
+/* The Modal (background) */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgb(0,0,0);
+    background-color: rgba(0,0,0,0.4);
+}
+
+/* Modal Content */
+.modal-content {
+    background-color: #fefefe;
+    margin: 15% auto;
+    padding: 20px;
+    border: 1px solid #888;
+    width: 80%;
+    max-width: 400px;
+    position: relative;
+}
+
+/* The Close Button */
+.close {
+    color: #aaa;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.close:hover,
+.close:focus {
+    color: black;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+#text-size-dropdown {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background-color: #fff;
+    padding: 10px;
+    border-radius: 5px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    z-index: 100;
+    
+    /* Ensure the font size of this element remains constant */
+    font-size: 14px; /* You can set this to your preferred static size */
+}
+  
+#text-size-dropdown label,
+#text-size-dropdown select {
+    font-size: 14px; /* Ensure both label and dropdown have a static font size */
+}
+
+.material-icons.drag-handle {
+    cursor: grab;
+    margin-right: 8px;
+    vertical-align: middle;
+}
+
+/* Worklog Modal Content */
+#worklogModal .modal-content {
+    background-color: #fefefe;
+    margin: 15% auto;
+    padding: 20px;
+    border: 1px solid #888;
+    width: 80%;
+    max-width: 500px;
+    position: relative;
+}
+
+/* Table in the Worklog Modal */
+#worklog-modal-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+#worklog-modal-table th, #worklog-modal-table td {
+    padding: 0.75rem;
+    border: 1px solid #ddd;
+}
+
+/* Add margin to the button in the worklog modal */
+#worklog-form button {
+    margin-top: 10px;  /* Increase this value if needed */
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+#worklog-form button:hover {
+    background-color: #45a049; /* Button hover effect */
+}
+
+#commentsContainer {
+    max-height: 300px;
+    overflow-y: auto;
+    margin-bottom: 1rem;
+}
+
+.comment-item {
+    background-color: #f9f9f9;
+    border-radius: 4px;
+    padding: 0.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.comment-item p {
+    margin: 0 0 0.25rem 0;
+}
+
+.comment-item small {
+    color: #777;
+}
+
+#addCommentForm {
+    display: flex;
+    margin-top: 0.5rem;
+}
+
+#newCommentInput {
+    flex-grow: 1;
+    margin-right: 0.5rem;
+    padding: 0.5rem;
+}
+
+.delete-comment {
+    background-color: #f44336;
+    color: white;
+    border: none;
+    padding: 2px 5px;
+    border-radius: 3px;
+    cursor: pointer;
+    font-size: 0.8rem;
+    margin-left: 0.5rem;
+}
+
+.delete-comment:hover {
+    background-color: #d32f2f;
+}select {
+    margin-top: 5px;
+    padding: 5px;
+    border-radius: 4px;
+    border: 1px solid #ddd;
+}
+
+select:focus {
+    border-color: #4CAF50;
+}

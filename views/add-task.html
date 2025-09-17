@@ -1,0 +1,132 @@
+<html>
+    <head>
+        <style>
+            body {
+                font-family: Arial, sans-serif;
+                max-width: 600px;
+                margin: 0 auto;
+                padding: 20px;
+            }
+    
+            #new-task-form {
+                border: 1px solid #ccc;
+                padding: 20px;
+                box-shadow: 0px 0px 10px rgba(0,0,0,0.1);
+            }
+    
+            #task-name {
+                width: 100%;
+                padding: 10px;
+                margin-bottom: 10px;
+            }
+    
+            #task-description {
+                width: 100%;
+                padding: 10px;
+                margin-bottom: 10px;
+                height: 100px;
+            }
+    
+            #task-story-points {
+                width: 100%;
+                padding: 10px;
+                margin-bottom: 10px;
+            }
+    
+            #task-priority {
+                display: flex;
+                align-items: center;
+                margin-bottom: 10px;
+            }
+    
+            #task-priority label {
+                margin-right: 10px;
+            }
+    
+            #task-tag {
+                display: flex;
+                align-items: center;
+                margin-bottom: 10px;
+            }
+    
+            #task-tag label {
+                margin-right: 10px;
+            }
+    
+            #task-tag input[type="checkbox"] {
+                margin-right: 5px;
+            }
+
+            /* Background colors for the tag labels */
+            .front-end { background-color: #FF6347; } 
+            .back-end { background-color: #4682B4; } 
+            .api { background-color: #32CD32; } 
+            .databases { background-color: #FFD700; } 
+            .framework { background-color: #DA70D6; } 
+            .testing { background-color: #FF4500; } 
+            .ui { background-color: #FF69B4; } 
+            .ux { background-color: #8A2BE2; } 
+    
+            #new-task-form button[type="submit"] {
+                background-color: #4CAF50;
+                color: white;
+                padding: 10px 20px;
+                border: none;
+                border-radius: 5px;
+                cursor: pointer;
+            }
+    
+            #new-task-form button[type="submit"]:hover {
+                background-color: #3e8e41;
+            }
+        </style>
+    </head>
+    <body>
+        <form id="new-task-form" action="/add-task" method="POST">
+            <input type="text" id="task-name" name="taskName" placeholder="Task Name" required>
+            <textarea id="task-description" name="taskDescription" placeholder="Task Description"></textarea>
+            
+            <div>
+                <label for="task-story-points">Story Points:</label>
+                <input type="number" id="task-story-points" name="taskStoryPoints" min="1" max="10">
+            </div>
+        
+            <div>
+                <label for="task-priority">Priority:</label>
+                <input type="radio" name="taskPriority" value="Low" required> Low
+                <input type="radio" name="taskPriority" value="Medium"> Medium
+                <input type="radio" name="taskPriority" value="Important"> Important
+                <input type="radio" name="taskPriority" value="Urgent"> Urgent
+            </div>
+        
+            <div>
+                <label for="task-tag">Tags:</label>
+                <input type="checkbox" id="front-end" name="taskTags" value="Front End" data-color="#FF6347">
+                <label class="front-end" for="front-end">Front End</label>
+
+                <input type="checkbox" id="back-end" name="taskTags" value="Back End" data-color="#4682B4">
+                <label class="back-end" for="back-end">Back End</label>
+
+                <input type="checkbox" id="api" name="taskTags" value="API" data-color="#32CD32">
+                <label class="api" for="api">API</label>
+
+                <input type="checkbox" id="databases" name="taskTags" value="Databases" data-color="#FFD700">
+                <label class="databases" for="databases">Databases</label>
+
+                <input type="checkbox" id="framework" name="taskTags" value="Framework" data-color="#DA70D6">
+                <label class="framework" for="framework">Framework</label>
+
+                <input type="checkbox" id="testing" name="taskTags" value="Testing" data-color="#FF4500">
+                <label class="testing" for="testing">Testing</label>
+
+                <input type="checkbox" id="ui" name="taskTags" value="UI" data-color="#FF69B4">
+                <label class="ui" for="ui">UI</label>
+
+                <input type="checkbox" id="ux" name="taskTags" value="UX" data-color="#8A2BE2">
+                <label class="ux" for="ux">UX</label>
+            </div>
+        
+            <button type="submit">Add Task</button>
+        </form>
+    </body>
+</html>

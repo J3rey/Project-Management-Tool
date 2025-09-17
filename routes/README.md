@@ -1,0 +1,1 @@
+This folder contains Express route handlers for each resources. In short, it defines the route of the web you're visiting.

@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pixel Project Management</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <h1>Pixel Project Management</h1>
+    </header>
+    <main>
+        <div id="text-size-dropdown">
+            <label for="textSize">Adjust Text Size:</label>
+            <select id="textSize">
+              <option value="small">Small</option>
+              <option value="medium" selected>Medium</option>
+              <option value="large">Large</option>
+            </select>
+        </div>
+        <div id="main-view">
+            <section id="task-management">
+                <h2>Task Management</h2>
+                <button id="create-task-button" style="margin-top: -20px; margin-bottom: 10px;">Create Task</button>
+                <h3>Product Backlog</h3>
+                <div id="sort-options" style="display: flex; align-items: center;">
+                    <div style="margin-right: 10px;">
+                        <label for="sort-tasks">Sort By:</label>
+                        <select id="sort-tasks">
+                            <option value="priority">Priority</option>
+                            <option value="storyPoints">Story Points</option>
+                            <option value="name">Task Name</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="sort-order">Order:</label>
+                        <select id="sort-order">
+                            <option value="ascending" selected>Ascending</option>
+                            <option value="descending">Descending</option>
+                        </select>
+                    </div>
+                </div>
+                <ul id="task-list"></ul>
+                <button id="move-selected-tasks" onclick="bulkMoveTasks()">Move Selected Tasks to Sprint</button>
+                <select id="sprint-selector">
+                    <option value="">Select a Sprint</option>
+                </select>
+            </section>
+            <section id="sprint-management">
+                <h2>Sprint Management</h2>
+                <button id="create-sprint-button" onclick="showSprintCreationView()" style="margin-bottom: 1rem">Create Sprint</button>
+                <button id="view-past-sprints-button" onclick="togglePastSprints()" style="margin-left: 0.75rem">Show Past Sprints</button>
+                <div id="sprints-list-container" style="display: flex; justify-content: space-between;">
+                    <div id="active-sprints" style="flex: 1; margin-right: 10px;">
+                        <h2 style="margin-bottom: -5px;">Active Sprints</h2>
+                        <div id="active-sprints-list"></div>
+                    </div>
+                    <div id="inactive-sprints" style="flex: 1;">
+                        <h2 style="margin-bottom: -5px;">Inactive Sprints</h2>
+                        <div id="inactive-sprints-list"></div>
+                    </div>
+                </div>
+                <div id="completed-sprints-view" style="display: none;">
+                    <h2>Completed Sprints</h2>
+                    <div id="completed-sprints-list"></div>
+                </div>
+            </section>
+        </div>
+        <section id="sprint-view" style="display: none;"></section>
+    </main>
+    <div id="sprint-creation-view" style="display: none;">
+        <h2>Create New Sprint</h2>
+        <form id="new-sprint-form">
+            <input type="text" id="sprint-name" placeholder="Sprint Name" required>
+            <label for="sprint-start">Start Date:</label>
+            <input type="date" id="sprint-start" required>
+            <label for="sprint-end">End Date:</label>
+            <input type="date" id="sprint-end" required>
+            <label for="assigned-user">Assign Users:</label>
+            <input type="text" id="assigned-user" placeholder="Enter user name" required>
+    
+            <button type="submit">Create Sprint</button>
+        </form>
+        <button id="back-to-main" onclick="backToMain()">Back to Main View</button>
+    </div>
+    
+    <div id="editSprintModal" class="modal">
+        <div class="modal-content">
+            <span class="close" id="closeSprintModal">&times;</span>
+            <h2>Edit Sprint</h2>
+            <form id="edit-sprint-form">
+                <label for="edit-sprint-name">Sprint Name:</label>
+                <input type="text" id="edit-sprint-name" required>
+                <label for="edit-sprint-start">Start Date:</label>
+                <input type="date" id="edit-sprint-start" required>
+                <label for="edit-sprint-end">End Date:</label>
+                <input type="date" id="edit-sprint-end" required>
+                <label for="edit-assigned-user">Assign Users:</label>
+                <input type="text" id="edit-assigned-user" placeholder="Enter user name" required>
+                <button type="submit">Update Sprint</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="editTaskModal" class="modal">
+        <div class="modal-content">
+            <span class="close" id="closeTaskModal">&times;</span>
+            <h2>Edit Task</h2>
+            <form id="edit-task-form">
+                <input type="hidden" id="edit-task-id">
+                <label for="edit-task-name">Task Name:</label>
+                <input type="text" id="edit-task-name" required>
+                <label for="edit-task-description">Description:</label>
+                <textarea id="edit-task-description"></textarea>
+                <fieldset>
+                    <div>
+                        <label for="edit-task-story-points">Story Points:</label>
+                        <input type="number" id="edit-task-story-points" min="1" max="10">
+                    </div>
+                </fieldset>
+                <fieldset>
+                    <legend>Priority:</legend>
+                    <input type="radio" id="edit-priority-low" name="edit-task-priority" value="Low">
+                    <label for="edit-priority-low">Low</label>
+                    <input type="radio" id="edit-priority-medium" name="edit-task-priority" value="Medium">
+                    <label for="edit-priority-medium">Medium</label>
+                    <input type="radio" id="edit-priority-important" name="edit-task-priority" value="Important">
+                    <label for="edit-priority-important">Important</label>
+                    <input type="radio" id="edit-priority-urgent" name="edit-task-priority" value="Urgent">
+                    <label for="edit-priority-urgent">Urgent</label>
+                </fieldset>
+                <fieldset>
+                    <legend>Tags:</legend>
+                    <input type="checkbox" id="edit-tag-frontend" name="edit-task-tag" value="Front End">
+                    <label for="edit-tag-frontend">Front End</label>
+                    <input type="checkbox" id="edit-tag-backend" name="edit-task-tag" value="Back End">
+                    <label for="edit-tag-backend">Back End</label>
+                    <input type="checkbox" id="edit-tag-api" name="edit-task-tag" value="API">
+                    <label for="edit-tag-api">API</label>
+                    <input type="checkbox" id="edit-tag-database" name="edit-task-tag" value="Databases">
+                    <label for="edit-tag-database">Databases</label>
+                    <input type="checkbox" id="edit-tag-framework" name="edit-task-tag" value="Framework">
+                    <label for="edit-tag-framework">Framework</label>
+                    <input type="checkbox" id="edit-tag-testing" name="edit-task-tag" value="Testing">
+                    <label for="edit-tag-testing">Testing</label>
+                    <input type="checkbox" id="edit-tag-ui" name="edit-task-tag" value="UI">
+                    <label for="edit-tag-ui">UI</label>
+                    <input type="checkbox" id="edit-tag-ux" name="edit-task-tag" value="UX">
+                    <label for="edit-tag-ux">UX</label>
+                </fieldset>
+                <button type="submit" style="margin-top: 10px;">Update Task</button>
+            </form>
+        </div>
+    </div>
+    <div id="worklogModal" class="modal">
+        <div class="modal-content">
+            <span class="close" id="closeWorklogModal">&times;</span>
+            <h2>Worklog</h2>
+            <form id="worklog-form">
+                <label for="worklog-date">Date:</label>
+                <input type="date" id="worklog-date" required />
+                <fieldset>
+                    <legend style="margin-top: 0.5rem;">Work Type:</legend>
+                    <div>
+                        <select id="worklog-type" style="max-width: fit-content; font-size: 1rem;" required>
+                            <option value="development">Development</option>
+                            <option value="integration">Integration</option>
+                            <option value="testing">Testing</option>
+                        </select>
+                    </div>
+                </fieldset>
+                <fieldset style="margin-top: 0.5rem;">
+                    <legend style="margin-top: 0.8rem;">Hours Worked:</legend>
+                    <div>
+                        <input type="number" id="worklog-hours" min="1" style="max-width: fit-content; font-size: 1rem;"required />
+                    </div>
+                </fieldset>
+                <button type="submit">Add Log</button>
+            </form>
+            <table id="worklog-modal-table">
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Work Type</th>
+                        <th>Hours</th>
+                        <th>Delete</th>
+                    </tr>
+                </thead>
+            <tbody></tbody>
+            </table>
+            <p>Total Hours: <span id="cumulative-hours">0</span></p>
+        </div>
+    </div>
+    <div id="createTaskModal" class="modal">
+        <div class="modal-content">
+            <span class="close" id="closeTaskCreationModal">&times;</span>
+            <h2>Create Task</h2>
+            <form id="new-task-form">
+                <label for="task-name">Task Name:</label>
+                <input type="text" id="task-name" required>
+                <label for="task-description">Description:</label>
+                <textarea id="task-description"></textarea>
+                <fieldset>
+                    <div>
+                        <label for="task-story-points">Story Points:</label>
+                        <input type="number" id="task-story-points" min="1" max="10">
+                    </div>
+                </fieldset>
+                <fieldset>
+                    <legend>Priority:</legend>
+                    <input type="radio" id="priority-low" name="task-priority" value="Low">
+                    <label for="priority-low">Low</label>
+                    <input type="radio" id="priority-medium" name="task-priority" value="Medium">
+                    <label for="priority-medium">Medium</label>
+                    <input type="radio" id="priority-important" name="task-priority" value="Important">
+                    <label for="priority-important">Important</label>
+                    <input type="radio" id="priority-urgent" name="task-priority" value="Urgent">
+                    <label for="priority-urgent">Urgent</label>
+                </fieldset>
+                <fieldset>
+                    <legend>Tags:</legend>
+                    <input type="checkbox" id="front-end" name="task-tag" value="Front End">
+                    <label for="front-end" class="tag">Front End</label>
+                    <input type="checkbox" id="back-end" name="task-tag" value="Back End">
+                    <label for="back-end" class="tag">Back End</label>
+                    <input type="checkbox" id="api" name="task-tag" value="API">
+                    <label for="api" class="tag">API</label>
+                    <input type="checkbox" id="databases" name="task-tag" value="Databases">
+                    <label for="databases" class="tag">Databases</label>
+                    <input type="checkbox" id="framework" name="task-tag" value="Framework">
+                    <label for="framework" class="tag">Framework</label>
+                    <input type="checkbox" id="testing" name="task-tag" value="Testing">
+                    <label for="testing" class="tag">Testing</label>
+                    <input type="checkbox" id="ui" name="task-tag" value="UI">
+                    <label for="ui" class="tag">UI</label>
+                    <input type="checkbox" id="ux" name="task-tag" value="UX">
+                    <label for="ux" class="tag">UX</label>
+                </fieldset>
+                <button type="submit" style="margin-top: 10px;">Add Task</button>
+            </form>
+        </div>
+    </div>
+    <div id="timeLogModal" class="modal">
+        <div class="modal-content">
+            <span class="close" id="closeTimeLogModal">&times;</span>
+            <h2>Task Time Log</h2>
+            <div id="timeLogContent"></div>
+        </div>
+    </div>
+    <div id="commentsModal" class="modal">
+        <div class="modal-content">
+            <span class="close" id="closeCommentsModal">&times;</span>
+            <h2 id="commentModalTitle"></h2>
+            <div id="commentsContainer"></div>
+            <form id="addCommentForm">
+                <input type="text" id="newCommentInput" placeholder="Add a comment...">
+                <button type="submit">Add Comment</button>
+            </form>
+        </div>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
+
